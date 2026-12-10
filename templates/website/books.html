@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Books · aboutsidzi</title>
+<meta name="description" content="Personal website of a software developer: projects, videos, courses, podcast and books.">
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/css/books.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="index.html">sidzi</a>
+    <nav class="nav" aria-label="Main"><a href="index" data-fa="خانه">Home</a><a href="videos" data-fa="ویدئوها">Videos</a><a href="courses" data-fa="آموزش">Courses</a><a href="podcast" data-fa="پادکست">Podcast</a><a href="books" class="act" data-fa="کتاب‌ها">Books</a><a href="/#contact" data-fa="تماس">Contact</a></nav>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="fa">فا</button></div>
+    <div class="seg" role="group" aria-label="Theme"><button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button><button type="button" data-mode="light" aria-label="Light mode">☀</button></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <header class="pgh">
+    <span class="tag rv" data-fa="// // کتاب‌ها">// books</span>
+    <h1 class="rv" data-fa="قفسه‌ی <i>ذهن</i>.">The shelf of <i>the mind</i>.</h1>
+    <p class="rv" data-fa="کتاب‌هایی که نوشته‌ام یا خوانده‌ام و پیشنهاد می‌کنم.">Books I wrote, books I read and the ones I recommend.</p>
+  </header>
+  <div class="glass now rv">
+    <!-- COVER: add class "has" and put <img src="..." alt="" decoding="async"> inside -->
+    <div class="ph bk c0" data-l="[ cover ]"></div>
+    <div>
+      <span class="tag" data-fa="در حال خواندن">currently reading</span>
+      <h3 data-fa="عنوان کتاب فعلی">Current book title</h3>
+      <p data-fa="یادداشت کوتاه درباره‌ی چیزی که از این کتاب یاد می‌گیری.">A short note on what you are taking away from it.</p>
+      <span class="meta">★★★★★</span>
+    </div>
+  </div>
+
+  <!-- SHELF: repeat the .bi block for each book (cover colours c0–c5 are only the placeholder look) -->
+  <div class="bgrid">
+    <div class="bi rv">
+      <div class="ph bk c0" data-l="[ cover 1 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★★">AUTHOR · ★★★★★</span>
+    </div>
+    <div class="bi rv">
+      <div class="ph bk c1" data-l="[ cover 2 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★☆">AUTHOR · ★★★★☆</span>
+    </div>
+    <div class="bi rv">
+      <div class="ph bk c2" data-l="[ cover 3 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★★">AUTHOR · ★★★★★</span>
+    </div>
+    <div class="bi rv">
+      <div class="ph bk c3" data-l="[ cover 4 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★☆">AUTHOR · ★★★★☆</span>
+    </div>
+    <div class="bi rv">
+      <div class="ph bk c4" data-l="[ cover 5 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★★">AUTHOR · ★★★★★</span>
+    </div>
+    <div class="bi rv">
+      <div class="ph bk c5" data-l="[ cover 6 ]"></div>
+      <h3 data-fa="عنوان کتاب">Book title</h3>
+      <span class="meta" data-fa="نویسنده · ★★★★☆">AUTHOR · ★★★★☆</span>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 aboutsidzi</span>
+    <a id="replay" href="index.html" data-fa="↑ پخش دوباره‌ی ورودی">↑ replay intro</a>
+  </div>
+</footer>
+</div>
+<script src="assets/js/shared.js"></script>
+</body>
+</html>

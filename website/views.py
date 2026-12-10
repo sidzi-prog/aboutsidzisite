@@ -1,13 +1,19 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 def index_view(requests):
-    return HttpResponse("<h1>This is home page</h1>")
+    return render(requests, "website/index.html")
 
 
-def about_view(requests):
-    return HttpResponse("<h1>This is about page</h1>")
+def video_view(requests):
+    return render(requests, "website/videos.html")
 
 
-def contact_view(requests):
-    return HttpResponse("<h1>This is contact page</h1>")
+def podcast_view(requests):
+    return render(requests, "website/podcast.html")
+
+def courses_view(requests):
+    return render(requests, "website/courses.html")
+
+def books_view(requests):
+    return render(requests, "website/books.html")
 

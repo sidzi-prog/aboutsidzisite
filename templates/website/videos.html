@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videos · aboutsidzi</title>
+<meta name="description" content="Personal website of a software developer: projects, videos, courses, podcast and books.">
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/css/videos.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="index">sidzi</a>
+    <nav class="nav" aria-label="Main"><a href="index" data-fa="خانه">Home</a><a href="videos" class="act" data-fa="ویدئوها">Videos</a><a href="courses" data-fa="آموزش">Courses</a><a href="podcast" data-fa="پادکست">Podcast</a><a href="books" data-fa="کتاب‌ها">Books</a><a href="/#contact" data-fa="تماس">Contact</a></nav>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="fa">فا</button></div>
+    <div class="seg" role="group" aria-label="Theme"><button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button><button type="button" data-mode="light" aria-label="Light mode">☀</button></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <header class="pgh">
+    <span class="tag rv" data-fa="// // ویدئوها">// videos</span>
+    <h1 class="rv" data-fa="تصویر، <i>در حرکت</i>.">Ideas, <i>in motion</i>.</h1>
+    <p class="rv" data-fa="دمو‌ها، آموزش‌های کوتاه و پشت صحنه‌ی ساخت پروژه‌ها.">Demos, short tutorials and behind-the-scenes of how things get built.</p>
+  </header>
+  <!-- FEATURED VIDEO: add class "has" and put <video controls preload="none" playsinline poster="poster.jpg" src="video.mp4"></video> inside -->
+  <div class="ph feat rv" data-l="[ featured video · 16:9 ]"></div>
+  <div class="cb rv" style="padding-inline:0">
+    <h3 data-fa="عنوان ویدئوی اصلی">Featured video title</h3>
+    <p data-fa="توضیح کوتاه درباره‌ی ویدئوی اصلی.">A short description of the featured video.</p>
+  </div>
+
+  <!-- VIDEO GRID: repeat the <article> for each video -->
+  <div class="vgrid">
+    <article class="glass vc rv">
+      <div class="ph" data-l="[ video 1 ]"></div>
+      <div class="cb">
+        <span class="meta">12:40 · 2026</span>
+        <h3 data-fa="عنوان ویدئوی اول">Video title 1</h3>
+        <p data-fa="توضیح کوتاه درباره‌ی این ویدئو.">A short description of this video.</p>
+        <a class="btn" href="#" data-fa="تماشا">Watch</a>
+      </div>
+    </article>
+    <article class="glass vc rv">
+      <div class="ph" data-l="[ video 2 ]"></div>
+      <div class="cb">
+        <span class="meta">08:15 · 2026</span>
+        <h3 data-fa="عنوان ویدئوی دوم">Video title 2</h3>
+        <p data-fa="توضیح کوتاه درباره‌ی این ویدئو.">A short description of this video.</p>
+        <a class="btn" href="#" data-fa="تماشا">Watch</a>
+      </div>
+    </article>
+    <article class="glass vc rv">
+      <div class="ph" data-l="[ video 3 ]"></div>
+      <div class="cb">
+        <span class="meta">21:02 · 2025</span>
+        <h3 data-fa="عنوان ویدئوی سوم">Video title 3</h3>
+        <p data-fa="توضیح کوتاه درباره‌ی این ویدئو.">A short description of this video.</p>
+        <a class="btn" href="#" data-fa="تماشا">Watch</a>
+      </div>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 aboutsidzi</span>
+    <a id="replay" href="index.html" data-fa="↑ پخش دوباره‌ی ورودی">↑ replay intro</a>
+  </div>
+</footer>
+</div>
+<script src="assets/js/shared.js"></script>
+</body>
+</html>

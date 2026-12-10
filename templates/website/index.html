@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aboutsidzi</title>
+<meta name="description" content="Personal website of a software developer: projects, videos, courses, podcast and books.">
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<script src="/assets/js/index-init.js"></script>
+<link rel="stylesheet" href="/assets/css/index.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div id="landing">
+  <canvas id="fx"></canvas>
+  <div id="intro">
+    <div id="type" data-msg="Welcome to aboutsidzi website"><span id="t"></span><span class="cur"></span></div>
+    <div id="hint">// scroll to continue</div>
+  </div>
+  <div id="flash"></div><div id="vig"></div><div id="bt"></div><div id="bb"></div>
+  <button id="skip" type="button">skip →</button>
+</div>
+<div id="stage">
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="index.html">sidzi</a>
+    <nav class="nav" aria-label="Main"><a href="index" class="act" data-fa="خانه">Home</a><a href="videos" data-fa="ویدئوها">Videos</a><a href="courses" data-fa="آموزش">Courses</a><a href="podcast" data-fa="پادکست">Podcast</a><a href="books" data-fa="کتاب‌ها">Books</a><a href="#contact" data-fa="تماس">Contact</a></nav>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="fa">فا</button></div>
+    <div class="seg" role="group" aria-label="Theme"><button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button><button type="button" data-mode="light" aria-label="Light mode">☀</button></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <!-- HERO IMAGE: add class "has" to the .hbg div below and put <img src="..." alt="" fetchpriority="high" decoding="async"> inside it -->
+    <div class="ph hbg" data-l="[ hero image · 21:9 ]"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="hc rv">
+      <span class="tag" data-fa="وضعیت: آنلاین · آماده‌ی پروژه‌های منتخب">status: online · open to select projects</span>
+      <h1 data-fa="مهندسیِ <i>نادیده‌ها</i>">Engineering<br>the <i>unseen</i></h1>
+      <div class="role"><span>&gt;</span><b id="role" data-roles-en="Full-stack developer|Systems builder|Security tinkerer|Problem solver" data-roles-fa="توسعه‌دهنده‌ی فول‌استک|سازنده‌ی سیستم|کنجکاو امنیت|حل‌کننده‌ی مسئله"></b><u></u></div>
+      <p class="lead" data-fa="توسعه‌دهنده‌ی فول‌استک؛ سازنده‌ی نرم‌افزارهای سریع، امن و بی‌صدا زیبا.">Full-stack developer building fast, secure and quietly beautiful software.</p>
+      <div class="row">
+        <a class="btn f" href="videos" data-fa="ورود به کتابخانه">Enter the library</a>
+        <a class="btn" href="#contact" data-fa="تماس با من">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div class="mt"><span>REACT  ✦  TYPESCRIPT  ✦  NODE.JS  ✦  PYTHON  ✦  DJANGO  ✦  POSTGRESQL  ✦  REDIS  ✦  DOCKER  ✦  LINUX  ✦  AWS  ✦  </span><span>REACT  ✦  TYPESCRIPT  ✦  NODE.JS  ✦  PYTHON  ✦  DJANGO  ✦  POSTGRESQL  ✦  REDIS  ✦  DOCKER  ✦  LINUX  ✦  AWS  ✦  </span></div></div>
+
+  <!-- ============ LIBRARY ============ -->
+  <section class="sec" id="library">
+    <span class="tag rv" data-fa="// کتابخانه">// library</span>
+    <h2 class="rv" data-fa="چهار دنیا، <i>یک ذهن</i>.">Four worlds, <i>one mind</i>.</h2>
+    <div class="lib">
+      <a class="glass tilt lc rv" href="videos"><span class="ar">↗</span><em>01</em><h3 data-fa="ویدئوها">Videos</h3><p data-fa="ساخته‌ها، دمو‌ها و پشت صحنه.">Demos, builds and behind the scenes.</p></a>
+      <a class="glass tilt lc rv" href="courses"><span class="ar">↗</span><em>02</em><h3 data-fa="آموزش">Courses</h3><p data-fa="مسیرهای یادگیری گام‌به‌گام.">Step-by-step learning paths.</p></a>
+      <a class="glass tilt lc rv" href="podcast.html"><span class="ar">↗</span><em>03</em><h3 data-fa="پادکست">Podcast</h3><p data-fa="گفت‌وگو درباره‌ی کد، امنیت و آینده.">Conversations on code, security and the future.</p></a>
+      <a class="glass tilt lc rv" href="books.html"><span class="ar">↗</span><em>04</em><h3 data-fa="کتاب‌ها">Books</h3><p data-fa="کتاب‌هایی که ذهنم را ساخته‌اند.">The books that shaped my thinking.</p></a>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec" id="about">
+    <div class="two">
+      <div class="ph portrait rv" data-l="[ your portrait · 4:5 ]"></div>
+      <div class="rv">
+        <span class="tag" data-fa="// ۰۱ درباره">// 01 about</span>
+        <h2 data-fa="جایی زندگی می‌کنم که منطق به تاریکی می‌رسد.">I live where logic meets the dark.</h2>
+        <p data-fa="داستان خودت را اینجا بنویس: کی هستی، چه چیزی تو را پیش می‌برد و عاشق حل چه مسائلی هستی.">Write your story here: who you are, what drives you, the problems you love to solve.</p>
+        <div class="term"><div class="td"><i></i><i></i><i></i></div><pre>$ whoami
+sidzi — developer, builder, night owl
+$ cat focus.txt
+code · security · systems · design
+$ _</pre></div>
+        <div class="stats">
+          <div><b>5+</b><span data-fa="سال تجربه">years</span></div>
+          <div><b>40+</b><span data-fa="پروژه">projects</span></div>
+          <div><b>24/7</b><span data-fa="کنجکاوی">curiosity</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK (repeat the <article> for each project) ============ -->
+  <section class="sec" id="work">
+    <span class="tag rv" data-fa="// ۰۲ نمونه‌کارها">// 02 selected work</span>
+    <h2 class="rv" data-fa="چیزهایی که ساخته‌ام.">Things I’ve built.</h2>
+    <div class="works">
+      <article class="work rv">
+        <div class="ph" data-l="[ project 1 · 16:9 ]"></div>
+        <div>
+          <span class="tag" data-fa="۱۴۰۵ · وب‌اپلیکیشن">2026 · web app</span>
+          <h3 data-fa="پروژه‌ی اول">Project 1</h3>
+          <p data-fa="یک یا دو خط درباره‌ی کارکرد پروژه و نقش تو.">One or two lines on what it does and your role.</p>
+          <div class="chips"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+          <a class="btn" href="#" data-fa="مشاهده">View</a>
+        </div>
+      </article>
+      <article class="work rv">
+        <div class="ph" data-l="[ project 2 · 16:9 ]"></div>
+        <div>
+          <span class="tag" data-fa="۱۴۰۴ · ابزار">2025 · tooling</span>
+          <h3 data-fa="پروژه‌ی دوم">Project 2</h3>
+          <p data-fa="یک یا دو خط درباره‌ی کارکرد پروژه و نقش تو.">One or two lines on what it does and your role.</p>
+          <div class="chips"><span>Python</span><span>Docker</span><span>Linux</span></div>
+          <a class="btn" href="#" data-fa="مشاهده">View</a>
+        </div>
+      </article>
+      <article class="work rv">
+        <div class="ph" data-l="[ project 3 · 16:9 ]"></div>
+        <div>
+          <span class="tag" data-fa="۱۴۰۴ · امنیت">2025 · security</span>
+          <h3 data-fa="پروژه‌ی سوم">Project 3</h3>
+          <p data-fa="یک یا دو خط درباره‌ی کارکرد پروژه و نقش تو.">One or two lines on what it does and your role.</p>
+          <div class="chips"><span>Go</span><span>Redis</span><span>AWS</span></div>
+          <a class="btn" href="#" data-fa="مشاهده">View</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="sec" id="stack">
+    <span class="tag rv" data-fa="// ۰۳ تخصص‌ها">// 03 stack</span>
+    <h2 class="rv" data-fa="ابزارهای کار.">Tools of the trade.</h2>
+    <div class="stack">
+      <div class="glass box rv"><h3 data-fa="فرانت‌اند">Frontend</h3><p>React · TypeScript<br>Tailwind · WebGL</p></div>
+      <div class="glass box rv"><h3 data-fa="بک‌اند">Backend</h3><p>Python · Django · Go<br>REST · GraphQL</p></div>
+      <div class="glass box rv"><h3 data-fa="داده">Data</h3><p>PostgreSQL · Redis<br>MongoDB</p></div>
+      <div class="glass box rv"><h3 data-fa="زیرساخت">Ops</h3><p>Linux · Docker<br>CI/CD · AWS</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PATH ============ -->
+  <section class="sec" id="path">
+    <span class="tag rv" data-fa="// ۰۴ مسیر">// 04 path</span>
+    <h2 class="rv" data-fa="چطور به اینجا رسیدم.">How I got here.</h2>
+    <div class="tl">
+      <div class="rv"><small data-fa="۲۰۲۶ — اکنون">2026 — NOW</small><h3 data-fa="سمت یا نقطه‌عطف">Role or milestone</h3><p data-fa="یک خط کوتاه درباره‌ی کارت یا دستاوردت.">A short line about what you do or achieved.</p></div>
+      <div class="rv"><small data-fa="۲۰۲۴ — ۲۰۲۶">2024 — 2026</small><h3 data-fa="سمت یا نقطه‌عطف">Role or milestone</h3><p data-fa="یک خط کوتاه درباره‌ی کارت یا دستاوردت.">A short line about what you do or achieved.</p></div>
+      <div class="rv"><small data-fa="۲۰۲۱ — ۲۰۲۴">2021 — 2024</small><h3 data-fa="سمت یا نقطه‌عطف">Role or milestone</h3><p data-fa="یک خط کوتاه درباره‌ی کارت یا دستاوردت.">A short line about what you do or achieved.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="sec" id="contact">
+    <span class="tag rv" data-fa="// ۰۵ تماس">// 05 contact</span>
+    <div class="big rv" style="margin-top:14px" data-fa="بیا چیزی بسازیم که<br>هنوز کسی <i>ندیده</i>.">Let’s build something<br>nobody has <i>seen</i> yet.</div>
+    <a class="mail rv" href="mailto:you@example.com">you@example.com</a>
+    <div class="soc rv"><a href="#" target="_blank" rel="noopener">GitHub</a><a href="#" target="_blank" rel="noopener">LinkedIn</a><a href="#" target="_blank" rel="noopener">X / Twitter</a></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 aboutsidzi</span>
+    <a id="replay" href="index.html" data-fa="↑ پخش دوباره‌ی ورودی">↑ replay intro</a>
+  </div>
+</footer>
+</div>
+<script src="/assets/js/index.js"></script>
+</body>
+</html>
