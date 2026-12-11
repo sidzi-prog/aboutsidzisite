@@ -1,7 +1,7 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
-<head>
+
+{% block head %}
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Content details — aboutsidzi">
   <title>Content details | aboutsidzi</title>
@@ -10,8 +10,9 @@
 <script src="{% static 'js/theme-init.js' %}"></script>
 <link rel="stylesheet" href="{% static 'css/detail.css' %}">
 <script src="{% static 'js/detail.js' %}" defer></script>
-</head>
-<body>
+{% endblock %}
+
+{% block body %}
 <div class="bg" aria-hidden="true"></div>
 <header class="bar"><div class="wrap barin">
   <a class="logo" href="/">sidzi</a>
@@ -36,4 +37,4 @@
 </main>
 <footer class="foot"><div class="wrap"><span>© <span id="year"></span> aboutsidzi</span><a href="index.html" data-fa="بازگشت به خانه">Back to home ↑</a></div></footer>
 <script src="assets/js/shared.js"></script>
-</body></html>
+{% endblock %}

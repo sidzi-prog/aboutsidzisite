@@ -1,9 +1,7 @@
-
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
 
-<head>
+{% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -28,9 +26,9 @@
     <link rel="stylesheet" href="{% static 'css/podcast-detail.css' %}">
 
     <script src="{% static 'js/podcast-detail.js' %}" defer></script>
-</head>
+{% endblock %}
 
-<body>
+{% block body %}
 
 <div class="bg" aria-hidden="true"></div>
 
@@ -383,5 +381,4 @@
 
 <script src="{% static 'js/shared.js' %}"></script>
 
-</body>
-</html>
+{% endblock %}

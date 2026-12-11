@@ -1,9 +1,7 @@
-
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
 
-<head>
+{% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -23,9 +21,9 @@
     <link rel="stylesheet" href="{% static 'css/book-detail.css' %}">
 
     <script src="{% static 'js/book-detail.js' %}" defer></script>
-</head>
+{% endblock %}
 
-<body>
+{% block body %}
 
     <!-- Header -->
     <header class="bar">
@@ -38,6 +36,7 @@
                 <a href="/courses" data-fa="دوره‌ها">Courses</a>
                 <a href="/podcast" data-fa="پادکست">Podcast</a>
                 <a href="/books" class="act" data-fa="کتاب‌ها">Books</a>
+                <a href="/#contact" data-fa="تماس">Contact</a>
             </nav>
 
             <div class="seg">
@@ -339,5 +338,4 @@
 
     <script src="{% static 'js/shared.js' %}"></script>
 
-</body>
-</html>
+{% endblock %}

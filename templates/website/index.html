@@ -1,7 +1,7 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
-<head>
+
+{% block head %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>aboutsidzi</title>
@@ -12,8 +12,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
 <script src="{% static 'js/theme-init.js' %}"></script>
 <link rel="stylesheet" href="{% static 'css/index.css' %}">
-</head>
-<body>
+{% endblock %}
+
+{% block body %}
 <div class="bg" aria-hidden="true"></div>
 <div id="landing">
   <canvas id="fx"></canvas>
@@ -172,5 +173,4 @@ $ _</pre></div>
 </footer>
 </div>
 <script src="/assets/js/index.js"></script>
-</body>
-</html>
+{% endblock %}

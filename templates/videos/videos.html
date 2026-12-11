@@ -1,8 +1,7 @@
-
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
-<head>
+
+{% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -16,9 +15,9 @@
 
     <script src="{% static 'js/theme-init.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/videos.css' %}">
-</head>
+{% endblock %}
 
-<body>
+{% block body %}
 <div class="bg" aria-hidden="true"></div>
 
 <div id="stage">
@@ -170,5 +169,4 @@
 </div>
 
 <script src="{% static 'js/shared.js' %}"></script>
-</body>
-</html>
+{% endblock %}
