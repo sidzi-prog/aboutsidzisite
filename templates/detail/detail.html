@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Content details — aboutsidzi">
+  <title>Content details | aboutsidzi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<script src="{% static 'js/theme-init.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+<script src="{% static 'js/detail.js' %}" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="bar"><div class="wrap barin">
+  <a class="logo" href="/">sidzi</a>
+  <nav class="nav" aria-label="Main"><a href="/" data-fa="خانه">Home</a><a href="videos" data-fa="ویدئوها">Videos</a><a href="courses" data-fa="آموزش">Courses</a><a href="podcast" data-fa="پادکست">Podcast</a><a href="books" data-fa="کتاب‌ها">Books</a><a href="/#contact" data-fa="تماس">Contact</a></nav>
+  <div class="tools"><div class="seg"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="fa">فا</button></div><div class="seg"><button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button><button type="button" data-mode="light" aria-label="Light mode">☀</button></div></div>
+</div></header>
+<main class="wrap detail-wrap">
+  <a class="back" id="back-link" href="/">← <span data-fa="بازگشت">Back</span></a>
+  <article class="detail glass">
+    <div class="cover" id="detail-cover" aria-hidden="true"><span>SIDZI</span></div>
+    <div class="content">
+      <span class="tag" id="detail-type">CONTENT</span>
+      <h1 id="detail-title">Loading...</h1>
+      <p class="meta" id="detail-meta"></p>
+      <p class="intro" id="detail-intro"></p>
+      <div class="player" id="detail-player"></div>
+      <section class="description"><h2 data-fa="درباره‌ی این محتوا">About this content</h2><p id="detail-description"></p></section>
+      <section class="outline" id="detail-outline-wrap"><h2 id="outline-title">Details</h2><div id="detail-outline"></div></section>
+      <a class="btn primary" id="primary-action" href="#" target="_blank" rel="noopener" hidden>Open content ↗</a>
+    </div>
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><span>© <span id="year"></span> aboutsidzi</span><a href="index.html" data-fa="بازگشت به خانه">Back to home ↑</a></div></footer>
+<script src="assets/js/shared.js"></script>
+</body></html>

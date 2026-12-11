@@ -5,15 +5,15 @@ def index_view(requests):
 
 
 def video_view(requests):
-    return render(requests, "website/videos.html")
+    return render(requests, "videos/videos.html")
 
 
 def podcast_view(requests):
-    return render(requests, "website/podcast.html")
+    return render(requests, "podcasts/podcast.html")
 
 def courses_view(requests):
-    return render(requests, "website/courses.html")
+    return render(requests, "courses/courses.html")
 
 def books_view(requests):
-    return render(requests, "website/books.html")
+    return render(requests, "books/books.html")
 

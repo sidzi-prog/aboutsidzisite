@@ -1,0 +1,271 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    {% if video %}
+        <title>{{ video.title }} · aboutsidzi</title>
+        <meta name="description" content="{{ video.short_description|default:video.description|truncatechars:160 }}">
+    {% else %}
+        <title>Video details · aboutsidzi</title>
+        <meta name="description" content="Video details · aboutsidzi">
+    {% endif %}
+
+    <meta name="theme-color" content="#06070b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/videos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/video-detail.css' %}">
+
+    <script src="{% static 'js/video-detail.js' %}" defer></script>
+</head>
+
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+
+    <header class="bar">
+        <div class="wrap">
+            <a class="logo" href="/">sidzi</a>
+
+            <nav class="nav" aria-label="Main">
+                <a href="/" data-fa="خانه">Home</a>
+                <a href="{% url 'videos:videos' %}" class="act" data-fa="ویدئوها">Videos</a>
+                <a href="/courses" data-fa="آموزش">Courses</a>
+                <a href="/podcast" data-fa="پادکست">Podcast</a>
+                <a href="/books" data-fa="کتاب‌ها">Books</a>
+                <a href="/#contact" data-fa="تماس">Contact</a>
+            </nav>
+
+            <div class="seg">
+                <button type="button" data-lang="en" class="on">EN</button>
+                <button type="button" data-lang="fa">فا</button>
+            </div>
+
+            <div class="seg">
+                <button type="button" data-mode="dark" class="on">☾</button>
+                <button type="button" data-mode="light">☀</button>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="video-detail-wrap">
+
+        <a href="{% url 'videos:videos' %}" class="video-back">
+            ← <span data-fa="بازگشت به ویدئوها">Back to videos</span>
+        </a>
+
+
+        {% if video %}
+
+            <article class="video-detail">
+
+                <header class="video-heading rv">
+
+                    {% if video.category %}
+                        <span class="tag">{{ video.category }}</span>
+                    {% endif %}
+
+                    <h1>{{ video.title }}</h1>
+
+                    {% if video.short_description %}
+                        <p class="video-subtitle">
+                            {{ video.short_description }}
+                        </p>
+                    {% endif %}
+
+                    <div class="video-meta">
+
+                        {% if video.published_at %}
+                            <span class="meta">
+                                {{ video.published_at|date:"Y/m/d" }}
+                            </span>
+                        {% endif %}
+
+                        {% if video.duration %}
+                            <span class="meta">{{ video.duration }}</span>
+                        {% endif %}
+
+                        {% if video.language %}
+                            <span class="meta">{{ video.language }}</span>
+                        {% endif %}
+
+                        {% if video.views_count %}
+                            <span class="meta">
+                                {{ video.views_count }}
+                                <span data-fa="بازدید">views</span>
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                </header>
+
+
+                <!-- Video Player -->
+                <section class="video-player glass rv">
+
+                    {% if video.video_file %}
+                        <video controls
+                               preload="metadata"
+                               playsinline
+                               {% if video.thumbnail %}
+                                   poster="{{ video.thumbnail.url }}"
+                               {% endif %}>
+                            <source src="{{ video.video_file.url }}">
+                            Your browser does not support video playback.
+                        </video>
+
+                    {% elif video.video_url %}
+                        <div class="video-external">
+                            <a href="{{ video.video_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn f">
+                                <span data-fa="مشاهده ویدئو">Watch Video</span>
+                            </a>
+                        </div>
+
+                    {% elif video.thumbnail %}
+                        <img src="{{ video.thumbnail.url }}"
+                             alt="{{ video.title }}">
+                    {% endif %}
+
+                </section>
+
+
+                <div class="video-detail-grid">
+
+                    <div class="video-main-column">
+
+                        {% if video.about %}
+                            <section class="video-section glass rv">
+                                <h2 data-fa="درباره ویدئو">About This Video</h2>
+
+                                <div class="video-content">
+                                    {{ video.about|linebreaks }}
+                                </div>
+                            </section>
+                        {% endif %}
+
+
+                        {% if video.description %}
+                            <section class="video-section glass rv">
+                                <h2 data-fa="توضیحات">Description</h2>
+
+                                <div class="video-content">
+                                    {{ video.description|linebreaks }}
+                                </div>
+                            </section>
+                        {% endif %}
+
+                    </div>
+
+
+                    <aside class="video-sidebar">
+
+                        <section class="video-section sidebar-card glass rv">
+                            <h2 data-fa="اطلاعات ویدئو">Video Information</h2>
+
+                            <div class="video-info-list">
+
+                                {% if video.instructor %}
+                                    <div>
+                                        <span class="fact-label" data-fa="ارائه‌دهنده">Instructor</span>
+                                        <span>{{ video.instructor }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if video.category %}
+                                    <div>
+                                        <span class="fact-label" data-fa="دسته‌بندی">Category</span>
+                                        <span>{{ video.category }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if video.duration %}
+                                    <div>
+                                        <span class="fact-label" data-fa="مدت زمان">Duration</span>
+                                        <span>{{ video.duration }}</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if video.language %}
+                                    <div>
+                                        <span class="fact-label" data-fa="زبان">Language</span>
+                                        <span>{{ video.language }}</span>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        </section>
+
+
+                        {% if video.topics.all %}
+                            <section class="video-section sidebar-card glass rv">
+                                <h2 data-fa="موضوعات">Topics</h2>
+
+                                <div class="chips">
+                                    {% for topic in video.topics.all %}
+                                        <span>{{ topic.name }}</span>
+                                    {% endfor %}
+                                </div>
+                            </section>
+                        {% endif %}
+
+                    </aside>
+
+                </div>
+
+            </article>
+
+
+            <a href="{% url 'videos:videos' %}" class="video-bottom-back">
+                <span data-fa="بازگشت به فهرست ویدئوها">Back to Videos</span>
+            </a>
+
+
+        {% else %}
+
+            <section class="video-section glass">
+                <h1 data-fa="ویدئو پیدا نشد">Video Not Found</h1>
+
+                <p data-fa="ویدئوی موردنظر وجود ندارد یا در دسترس نیست.">
+                    The requested video does not exist or is unavailable.
+                </p>
+
+                <a href="{% url 'videos:videos' %}" class="btn">
+                    <span data-fa="مشاهده ویدئوها">Browse Videos</span>
+                </a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="foot">
+        <div class="wrap">
+            <span>© {% now "Y" %} aboutsidzi</span>
+            <a href="/" data-fa="↑ پخش دوباره ورودی">↑ replay intro</a>
+        </div>
+    </footer>
+
+</div>
+
+<script src="{% static 'js/shared.js' %}"></script>
+
+</body>
+</html>

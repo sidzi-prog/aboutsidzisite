@@ -37,7 +37,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "website.apps.WebsiteConfig"
+    "apps.website.apps.WebsiteConfig",
+    "apps.books.apps.BooksConfig",
+    "apps.podcasts.apps.PodcastsConfig",
+    "apps.courses.apps.CoursesConfig",
+    "apps.videos.apps.VideosConfig",
 ]
 
 MIDDLEWARE = [

@@ -17,13 +17,17 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path , include
-from website.views import *
+from apps.website.views import *
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", include('website.urls'))
+    path("", include('apps.website.urls')),
+    path('books/', include('apps.books.urls')),
+    path('podcast/', include('apps.podcasts.urls')),
+    path('courses/', include('apps.courses.urls')),
+    path('videos/', include('apps.videos.urls')),
 ]
 urlpatterns += static(settings.STATIC_URL, documents_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, documents_root=settings.MEDIA_ROOT)

@@ -1,0 +1,343 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    {% if book %}
+        <title>{{ book.title }} · aboutsidzi</title>
+        <meta name="description" content="{{ book.intro|default:book.description|truncatechars:160 }}">
+    {% else %}
+        <title>Book details · aboutsidzi</title>
+        <meta name="description" content="Book details · aboutsidzi">
+    {% endif %}
+
+    <meta name="theme-color" content="#06070b">
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/books.css' %}">
+    <link rel="stylesheet" href="{% static 'css/book-detail.css' %}">
+
+    <script src="{% static 'js/book-detail.js' %}" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="bar">
+        <div class="wrap">
+            <a href="/" class="logo">sidzi</a>
+
+            <nav class="nav">
+                <a href="/" data-fa="خانه">Home</a>
+                <a href="/videos" data-fa="ویدیوها">Videos</a>
+                <a href="/courses" data-fa="دوره‌ها">Courses</a>
+                <a href="/podcast" data-fa="پادکست">Podcast</a>
+                <a href="/books" class="act" data-fa="کتاب‌ها">Books</a>
+            </nav>
+
+            <div class="seg">
+                <button type="button" data-lang="en" class="on">EN</button>
+                <button type="button" data-lang="fa">فا</button>
+            </div>
+
+            <div class="seg">
+                <button type="button" data-mode="dark" class="on">☾</button>
+                <button type="button" data-mode="light">☀</button>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="book-detail-wrap">
+
+        <a href="{% url 'books:books' %}" class="detail-back">
+            ← <span data-fa="بازگشت به کتاب‌ها">Back to books</span>
+        </a>
+
+
+        {% if book %}
+
+        <!-- Book Hero -->
+        <section class="book-hero glass">
+
+            <div class="book-hero-cover">
+
+                {% if book.cover %}
+                    <img
+                        src="{{ book.cover.url }}"
+                        alt="{{ book.title }}"
+                        class="book-cover-image"
+                    >
+                {% else %}
+                    <div class="book-cover-placeholder">
+                        <span class="bk">{{ book.title|slice:":1"|upper }}</span>
+                    </div>
+                {% endif %}
+
+                {% if book.cover_caption %}
+                    <p class="cover-caption">{{ book.cover_caption }}</p>
+                {% endif %}
+
+            </div>
+
+
+            <div class="book-hero-content">
+
+                {% if book.genre %}
+                    <span class="tag">{{ book.genre }}</span>
+                {% endif %}
+
+                <h1 class="book-title">{{ book.title }}</h1>
+
+                {% if book.author %}
+                    <p class="book-author">{{ book.author }}</p>
+                {% endif %}
+
+
+                {% if book.rating %}
+                    <div class="book-rating">
+                        <span class="rating-stars">★</span>
+                        <span class="rating-value">{{ book.rating }}</span>
+                    </div>
+                {% endif %}
+
+
+                {% if book.intro %}
+                    <p class="book-intro">{{ book.intro }}</p>
+                {% endif %}
+
+
+                <div class="book-status-row">
+
+                    {% if book.reading_status %}
+                        <span class="pill">{{ book.get_reading_status_display|default:book.reading_status }}</span>
+                    {% endif %}
+
+                    {% if book.started_at %}
+                        <span class="meta">
+                            <span data-fa="شروع مطالعه">Started</span>:
+                            {{ book.started_at }}
+                        </span>
+                    {% endif %}
+
+                    {% if book.finished_at %}
+                        <span class="meta">
+                            <span data-fa="پایان مطالعه">Finished</span>:
+                            {{ book.finished_at }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Book Facts -->
+        <section class="book-facts glass">
+
+            <div>
+                <span class="fact-label" data-fa="نویسنده">Author</span>
+                <span>{{ book.author|default:"—" }}</span>
+            </div>
+
+            <div>
+                <span class="fact-label" data-fa="ناشر">Publisher</span>
+                <span>{{ book.publisher|default:"—" }}</span>
+            </div>
+
+            <div>
+                <span class="fact-label" data-fa="سال انتشار">Published</span>
+                <span>{{ book.published_year|default:"—" }}</span>
+            </div>
+
+            <div>
+                <span class="fact-label" data-fa="تعداد صفحات">Pages</span>
+                <span>{{ book.pages|default:"—" }}</span>
+            </div>
+
+            <div>
+                <span class="fact-label" data-fa="زبان">Language</span>
+                <span>{{ book.language|default:"—" }}</span>
+            </div>
+
+            <div>
+                <span class="fact-label" data-fa="ژانر">Genre</span>
+                <span>{{ book.genre|default:"—" }}</span>
+            </div>
+
+        </section>
+
+
+        <!-- Main Content -->
+        <div class="book-detail-grid">
+
+            <div class="book-main-column">
+
+                <!-- Overview -->
+                {% if book.description %}
+                    <section class="detail-section glass">
+                        <h2 data-fa="درباره کتاب">About the Book</h2>
+                        <div class="detail-content">
+                            {{ book.description|linebreaks }}
+                        </div>
+                    </section>
+                {% endif %}
+
+
+                <!-- Personal Review -->
+                {% if book.personal_review %}
+                    <section class="detail-section glass">
+                        <h2 data-fa="نقد و نظر شخصی">Personal Review</h2>
+                        <div class="detail-content">
+                            {{ book.personal_review|linebreaks }}
+                        </div>
+                    </section>
+                {% endif %}
+
+
+                <!-- Notes -->
+                {% if book.notes.all %}
+                    <section class="detail-section glass">
+                        <h2 data-fa="یادداشت‌ها">My Notes</h2>
+
+                        <div class="notes-list">
+                            {% for note in book.notes.all %}
+                                <article class="note-item">
+                                    {% if note.title %}
+                                        <h3>{{ note.title }}</h3>
+                                    {% endif %}
+
+                                    {% if note.content %}
+                                        <p>{{ note.content|linebreaksbr }}</p>
+                                    {% endif %}
+
+                                    {% if note.created_at %}
+                                        <span class="meta">{{ note.created_at|date:"Y/m/d" }}</span>
+                                    {% endif %}
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+
+                <!-- Quotes -->
+                {% if book.quotes.all %}
+                    <section class="detail-section glass">
+                        <h2 data-fa="نقل‌قول‌های منتخب">Selected Quotes</h2>
+
+                        {% for quote in book.quotes.all %}
+                            <blockquote class="book-quote">
+                                <p>{{ quote.text }}</p>
+
+                                {% if quote.author %}
+                                    <footer>{{ quote.author }}</footer>
+                                {% endif %}
+                            </blockquote>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Sidebar -->
+            <aside class="book-side-column">
+
+                <!-- Additional Information -->
+                <section class="detail-section compact-section glass">
+                    <h2 data-fa="اطلاعات تکمیلی">Quick Facts</h2>
+
+                    <div class="book-info-list">
+
+                        {% if book.original_title %}
+                            <div>
+                                <span class="fact-label" data-fa="عنوان اصلی">Original Title</span>
+                                <span>{{ book.original_title }}</span>
+                            </div>
+                        {% endif %}
+
+                        {% if book.isbn %}
+                            <div>
+                                <span class="fact-label">ISBN</span>
+                                <span>{{ book.isbn }}</span>
+                            </div>
+                        {% endif %}
+
+                        {% if book.format %}
+                            <div>
+                                <span class="fact-label" data-fa="نوع نسخه">Format</span>
+                                <span>{{ book.format }}</span>
+                            </div>
+                        {% endif %}
+
+                        {% if book.reading_status %}
+                            <div>
+                                <span class="fact-label" data-fa="وضعیت مطالعه">Reading Status</span>
+                                <span>{{ book.get_reading_status_display|default:book.reading_status }}</span>
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </section>
+
+
+                <!-- Topics -->
+                {% if book.topics.all %}
+                    <section class="detail-section compact-section glass">
+                        <h2 data-fa="موضوعات">Topics</h2>
+
+                        <div class="chips">
+                            {% for topic in book.topics.all %}
+                                <span class="chip">{{ topic.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+            </aside>
+
+        </div>
+
+
+        <a href="{% url 'books:books' %}" class="book-list-button">
+            <span data-fa="بازگشت به فهرست کتاب‌ها">Back to Books</span>
+        </a>
+
+
+        {% else %}
+
+            <section class="detail-section glass">
+                <h1 data-fa="کتاب پیدا نشد">Book Not Found</h1>
+                <p data-fa="کتاب موردنظر وجود ندارد یا در دسترس نیست.">
+                    The requested book does not exist or is unavailable.
+                </p>
+
+                <a href="{% url 'books:books' %}" class="book-list-button">
+                    <span data-fa="مشاهده کتاب‌ها">Browse Books</span>
+                </a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap">
+            <p>© {% now "Y" %} aboutsidzi</p>
+        </div>
+    </footer>
+
+
+    <script src="{% static 'js/shared.js' %}"></script>
+
+</body>
+</html>

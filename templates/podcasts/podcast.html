@@ -1,0 +1,265 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Podcast · aboutsidzi</title>
+
+    <meta name="description" content="Podcasts about programming, security and technology.">
+    <meta name="theme-color" content="#06070b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/podcast.css' %}">
+</head>
+
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+
+    <!-- HEADER -->
+
+    <header class="bar">
+        <div class="wrap bar-in">
+
+            <a class="brand logo" href="/">sidzi</a>
+
+            <nav class="nav" aria-label="Main">
+                <a href="/" data-fa="خانه">Home</a>
+                <a href="/videos" data-fa="ویدئوها">Videos</a>
+                <a href="/courses" data-fa="آموزش">Courses</a>
+                <a href="{% url 'podcasts:podcasts' %}"
+                   class="active act"
+                   data-fa="پادکست">Podcast</a>
+                <a href="/books" data-fa="کتاب‌ها">Books</a>
+                <a href="/#contact" data-fa="تماس">Contact</a>
+            </nav>
+
+            <div class="seg" role="group" aria-label="Language">
+                <button type="button" data-lang="en" class="on">EN</button>
+                <button type="button" data-lang="fa">فا</button>
+            </div>
+
+            <div class="seg" role="group" aria-label="Theme">
+                <button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button>
+                <button type="button" data-mode="light" aria-label="Light mode">☀</button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+        <div class="wrap">
+
+            <header class="pgh">
+
+                <span class="tag rv" data-fa="// پادکست">
+                    // podcast
+                </span>
+
+                <h1 class="rv"
+                    data-fa="صدایی پشت <i>کدها</i>.">
+                    The voice behind <i>the code</i>.
+                </h1>
+
+                <p class="rv"
+                   data-fa="گفت‌وگوهایی درباره برنامه‌نویسی، امنیت و ساختن چیزهایی که ماندگارند.">
+                    Conversations about programming, security and building things that last.
+                </p>
+
+            </header>
+
+
+            <!-- FEATURED EPISODE -->
+
+            {% if featured_episode %}
+
+            <section class="glass pod rv">
+
+                <div class="ph">
+
+                    {% if featured_episode.cover %}
+                        <img src="{{ featured_episode.cover.url }}"
+                             alt="{{ featured_episode.title }}">
+                    {% endif %}
+
+                </div>
+
+                <div class="pod-content">
+
+                    <span class="tag" data-fa="// قسمت ویژه">
+                        // featured episode
+                    </span>
+
+                    <h3>{{ featured_episode.title }}</h3>
+
+                    {% if featured_episode.description %}
+                        <p>{{ featured_episode.description }}</p>
+                    {% endif %}
+
+                    <div class="meta">
+
+                        {% if featured_episode.guest %}
+                            <span>{{ featured_episode.guest }}</span>
+                        {% endif %}
+
+                        {% if featured_episode.published_at %}
+                            <span>{{ featured_episode.published_at|date:"Y" }}</span>
+                        {% endif %}
+
+                        {% if featured_episode.duration %}
+                            <span>{{ featured_episode.duration }}</span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="plat">
+
+                        {% if featured_episode.spotify_url %}
+                            <a href="{{ featured_episode.spotify_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Spotify
+                            </a>
+                        {% endif %}
+
+                        {% if featured_episode.apple_podcasts_url %}
+                            <a href="{{ featured_episode.apple_podcasts_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Apple Podcasts
+                            </a>
+                        {% endif %}
+
+                        {% if featured_episode.youtube_url %}
+                            <a href="{{ featured_episode.youtube_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                YouTube
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'podcasts:podcast_detail' featured_episode.id %}">
+                            <span data-fa="مشاهده قسمت">View episode</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- EPISODE LIST -->
+
+            {% if episodes %}
+
+            <section class="eps-section">
+
+                <div class="section-head">
+
+                    <h2 data-fa="تمام قسمت‌ها">All episodes</h2>
+
+                    <span class="meta">
+                        {{ episodes|length }} episodes
+                    </span>
+
+                </div>
+
+                <div class="eps">
+
+                    {% for episode in episodes %}
+
+                    <article class="glass ep rv">
+
+                        <div class="ep-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </div>
+
+                        <div class="ep-info">
+
+                            <h3>{{ episode.title }}</h3>
+
+                            {% if episode.description %}
+                                <p>{{ episode.description }}</p>
+                            {% endif %}
+
+                            <div class="meta">
+
+                                {% if episode.published_at %}
+                                    <span>{{ episode.published_at|date:"Y" }}</span>
+                                {% endif %}
+
+                                {% if episode.duration %}
+                                    <span>{{ episode.duration }}</span>
+                                {% endif %}
+
+                                {% if episode.guest %}
+                                    <span>{{ episode.guest }}</span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <a class="play"
+                           href="{% url 'podcasts:podcast_detail' episode.id %}"
+                           aria-label="View {{ episode.title }}">
+                            <span>↗</span>
+                        </a>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="foot">
+        <div class="wrap">
+
+            <span>© {% now "Y" %} aboutsidzi</span>
+
+            <a id="replay"
+               href="/"
+               data-fa="↑ پخش دوباره‌ی ورودی">
+                ↑ replay intro
+            </a>
+
+        </div>
+    </footer>
+
+</div>
+
+<!-- SHARED JAVASCRIPT -->
+
+<script src="{% static 'js/shared.js' %}"></script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 from django.urls import path
-from website.views import *
+from apps.website.views import *
 
 urlpatterns = [
     path("", index_view, name="home"),

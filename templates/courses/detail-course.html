@@ -1,0 +1,392 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    {% if course %}
+        <title>{{ course.title }} · aboutsidzi</title>
+        <meta name="description" content="{{ course.description|truncatechars:160 }}">
+    {% else %}
+        <title>Course · aboutsidzi</title>
+    {% endif %}
+
+    <meta name="theme-color" content="#06070b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/courses.css' %}">
+    <link rel="stylesheet" href="{% static 'css/course-detail.css' %}">
+
+    <script src="{% static 'js/course-detail.js' %}" defer></script>
+</head>
+
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+
+    <!-- HEADER -->
+
+    <header class="bar">
+
+        <div class="wrap">
+
+            <a class="logo" href="/">sidzi</a>
+
+            <nav class="nav" aria-label="Main">
+
+                <a href="/" data-fa="خانه">Home</a>
+                <a href="/videos" data-fa="ویدئوها">Videos</a>
+                <a href="{% url 'courses:courses' %}"
+                   class="act"
+                   data-fa="آموزش">Courses</a>
+                <a href="/podcast" data-fa="پادکست">Podcast</a>
+                <a href="/books" data-fa="کتاب‌ها">Books</a>
+                <a href="/#contact" data-fa="تماس">Contact</a>
+
+            </nav>
+
+            <div class="seg" role="group" aria-label="Language">
+
+                <button type="button" data-lang="en" class="on">EN</button>
+                <button type="button" data-lang="fa">فا</button>
+
+            </div>
+
+            <div class="seg" role="group" aria-label="Theme">
+
+                <button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button>
+                <button type="button" data-mode="light" aria-label="Light mode">☀</button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    {% if course %}
+
+    <main class="wrap course-detail">
+
+        <!-- BACK LINK -->
+
+        <a class="back-link rv"
+           href="{% url 'courses:courses' %}"
+           data-fa="← بازگشت به آموزش‌ها">
+            ← Back to courses
+        </a>
+
+
+        <!-- COURSE HEADING -->
+
+        <header class="detail-heading rv">
+
+            <span class="tag" data-fa="// معرفی دوره">
+                // course details
+            </span>
+
+            <h1>{{ course.title }}</h1>
+
+            {% if course.description %}
+                <p>{{ course.description }}</p>
+            {% endif %}
+
+        </header>
+
+
+        <!-- COURSE HERO -->
+
+        <section class="glass course-hero rv">
+
+            <div class="course-cover ph">
+
+                {% if course.cover %}
+                    <img src="{{ course.cover.url }}"
+                         alt="{{ course.title }}">
+                {% endif %}
+
+            </div>
+
+
+            <div class="course-main">
+
+                {% if course.level %}
+                    <span class="tag">
+                        {{ course.level }}
+                    </span>
+                {% endif %}
+
+                <h2>{{ course.title }}</h2>
+
+                {% if course.short_description %}
+                    <p class="course-subtitle">
+                        {{ course.short_description }}
+                    </p>
+                {% endif %}
+
+
+                <!-- COURSE META -->
+
+                <div class="course-meta">
+
+                    {% if course.lessons_count %}
+                        <span>{{ course.lessons_count }} Lessons</span>
+                    {% endif %}
+
+                    {% if course.duration %}
+                        <span>{{ course.duration }}</span>
+                    {% endif %}
+
+                    {% if course.language %}
+                        <span>{{ course.language }}</span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COURSE CONTENT -->
+
+        <div class="course-detail-grid">
+
+            <div class="course-content">
+
+
+                {% if course.about %}
+
+                    <section class="glass detail-section rv">
+
+                        <span class="tag" data-fa="// درباره دوره">
+                            // about this course
+                        </span>
+
+                        <h2 data-fa="درباره‌ی <i>دوره</i>">
+                            About the <i>course</i>
+                        </h2>
+
+                        <div>
+                            {{ course.about|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                {% if course.learning_outcomes %}
+
+                    <section class="glass detail-section rv">
+
+                        <span class="tag" data-fa="// دستاوردهای یادگیری">
+                            // learning outcomes
+                        </span>
+
+                        <h2 data-fa="چه چیزهایی <i>یاد می‌گیری؟</i>">
+                            What will you <i>learn?</i>
+                        </h2>
+
+                        <div>
+                            {{ course.learning_outcomes|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                {% if course.prerequisites %}
+
+                    <section class="glass detail-section rv">
+
+                        <span class="tag" data-fa="// پیش‌نیازها">
+                            // prerequisites
+                        </span>
+
+                        <h2 data-fa="پیش‌نیازهای <i>دوره</i>">
+                            Course <i>prerequisites</i>
+                        </h2>
+
+                        <div>
+                            {{ course.prerequisites|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                {% if course.curriculum.all %}
+
+                    <section class="glass detail-section rv">
+
+                        <span class="tag" data-fa="// سرفصل‌ها">
+                            // curriculum
+                        </span>
+
+                        <h2 data-fa="مسیر <i>یادگیری</i>">
+                            Learning <i>path</i>
+                        </h2>
+
+                        <div class="curriculum-list">
+
+                            {% for lesson in course.curriculum.all %}
+
+                                <div class="curriculum-item">
+
+                                    <span class="lesson-number">
+                                        {{ forloop.counter|stringformat:"02d" }}
+                                    </span>
+
+                                    <div class="lesson-info">
+                                        <h3>{{ lesson.title }}</h3>
+
+                                        {% if lesson.description %}
+                                            <p>{{ lesson.description }}</p>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if lesson.duration %}
+                                        <span class="meta">
+                                            {{ lesson.duration }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="course-sidebar">
+
+                <section class="glass sidebar-card rv">
+
+                    <span class="tag" data-fa="// اطلاعات دوره">
+                        // course information
+                    </span>
+
+                    <dl class="info-list">
+
+                        {% if course.level %}
+                            <div>
+                                <dt data-fa="سطح دوره">Level</dt>
+                                <dd>{{ course.level }}</dd>
+                            </div>
+                        {% endif %}
+
+                        {% if course.lessons_count %}
+                            <div>
+                                <dt data-fa="تعداد درس‌ها">Lessons</dt>
+                                <dd>{{ course.lessons_count }}</dd>
+                            </div>
+                        {% endif %}
+
+                        {% if course.duration %}
+                            <div>
+                                <dt data-fa="مدت دوره">Duration</dt>
+                                <dd>{{ course.duration }}</dd>
+                            </div>
+                        {% endif %}
+
+                        {% if course.instructor %}
+                            <div>
+                                <dt data-fa="مدرس">Instructor</dt>
+                                <dd>{{ course.instructor }}</dd>
+                            </div>
+                        {% endif %}
+
+                    </dl>
+
+                </section>
+
+
+                {% if course.topics.all %}
+
+                    <section class="glass sidebar-card rv">
+
+                        <span class="tag" data-fa="// موضوعات">
+                            // topics
+                        </span>
+
+                        <div class="chips">
+
+                            {% for topic in course.topics.all %}
+                                <span>{{ topic.name }}</span>
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+            </aside>
+
+        </div>
+
+
+        <!-- BACK TO COURSES -->
+
+        <a class="back-link bottom-back rv"
+           href="{% url 'courses:courses' %}"
+           data-fa="← بازگشت به همه‌ی آموزش‌ها">
+            ← Back to all courses
+        </a>
+
+    </main>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <footer class="foot">
+
+        <div class="wrap">
+
+            <span>© {% now "Y" %} aboutsidzi</span>
+
+            <a id="replay"
+               href="/"
+               data-fa="↑ پخش دوباره‌ی ورودی">
+                ↑ replay intro
+            </a>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- SHARED JAVASCRIPT -->
+
+<script src="{% static 'js/shared.js' %}"></script>
+
+</body>
+</html>

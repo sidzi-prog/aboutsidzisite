@@ -1,0 +1,190 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Courses · aboutsidzi</title>
+
+    <meta name="description" content="Personal website of a software developer: projects, videos, courses, podcast and books.">
+    <meta name="theme-color" content="#06070b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+
+    <script src="{% static 'js/theme-init.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/courses.css' %}">
+</head>
+
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div id="stage">
+
+    <!-- HEADER -->
+
+    <header class="bar">
+
+        <div class="wrap">
+
+            <a class="logo" href="/">sidzi</a>
+
+            <nav class="nav" aria-label="Main">
+
+                <a href="/" data-fa="خانه">Home</a>
+                <a href="/videos" data-fa="ویدئوها">Videos</a>
+                <a href="{% url 'courses:courses' %}"
+                   class="act"
+                   data-fa="آموزش">Courses</a>
+                <a href="/podcast" data-fa="پادکست">Podcast</a>
+                <a href="/books" data-fa="کتاب‌ها">Books</a>
+                <a href="/#contact" data-fa="تماس">Contact</a>
+
+            </nav>
+
+            <div class="seg" role="group" aria-label="Language">
+
+                <button type="button" data-lang="en" class="on">EN</button>
+                <button type="button" data-lang="fa">فا</button>
+
+            </div>
+
+            <div class="seg" role="group" aria-label="Theme">
+
+                <button type="button" data-mode="dark" class="on" aria-label="Dark mode">☾</button>
+                <button type="button" data-mode="light" aria-label="Light mode">☀</button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <div class="wrap">
+
+            <header class="pgh">
+
+                <span class="tag rv" data-fa="// آموزش">
+                    // courses
+                </span>
+
+                <h1 class="rv" data-fa="یاد بگیر، <i>بساز</i>.">
+                    Learn it. <i>Build it.</i>
+                </h1>
+
+                <p class="rv"
+                   data-fa="مسیرهای آموزشی عملی، از صفر تا پروژه‌ی واقعی.">
+                    Practical learning paths, from zero to a real project.
+                </p>
+
+            </header>
+
+
+            <!-- COURSES FROM DATABASE -->
+
+            {% if courses %}
+
+                <div class="cgrid">
+
+                    {% for course in courses %}
+
+                        <article class="glass cc tilt rv">
+
+                            <div class="ph">
+
+                                {% if course.cover %}
+                                    <img src="{{ course.cover.url }}"
+                                         alt="{{ course.title }}">
+                                {% endif %}
+
+                            </div>
+
+                            <div class="cb">
+
+                                {% if course.level %}
+                                    <span>
+                                        <span class="pill">
+                                            {{ course.level }}
+                                        </span>
+                                    </span>
+                                {% endif %}
+
+                                <h3>{{ course.title }}</h3>
+
+                                {% if course.description %}
+                                    <p>{{ course.description }}</p>
+                                {% endif %}
+
+                                <span class="meta">
+
+                                    {% if course.lessons_count %}
+                                        {{ course.lessons_count }} LESSONS
+                                    {% endif %}
+
+                                    {% if course.duration %}
+                                        · {{ course.duration }}
+                                    {% endif %}
+
+                                </span>
+
+                                <a class="btn"
+                                   href="{% url 'courses:course_detail' course.id %}"
+                                   data-fa="مشاهده دوره">
+                                    View course
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="foot">
+
+        <div class="wrap">
+
+            <span>© {% now "Y" %} aboutsidzi</span>
+
+            <a id="replay"
+               href="/"
+               data-fa="↑ پخش دوباره‌ی ورودی">
+                ↑ replay intro
+            </a>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- SHARED JAVASCRIPT -->
+
+<script src="{% static 'js/shared.js' %}"></script>
+
+</body>
+</html>
